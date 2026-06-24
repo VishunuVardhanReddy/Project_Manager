@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Project & Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Auth screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">✓</span>
+        <h1>TaskFlow</h1>
+      </div>
+      <p class="auth-sub">Plan projects. Assign tasks. Track progress.</p>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Log in</button>
+        <button class="tab" data-tab="signup">Sign up</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>Email<input type="email" name="email" required placeholder="admin@demo.com" /></label>
+        <label>Password<input type="password" name="password" required placeholder="••••••••" /></label>
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        <p class="hint">Try the seeded admin: <code>admin@demo.com</code> / <code>password123</code></p>
+      </form>
+
+      <form id="signup-form" class="auth-form hidden">
+        <div class="tabs sub-tabs">
+          <button type="button" class="tab active" data-mode="create">Create a company</button>
+          <button type="button" class="tab" data-mode="join">Join a company</button>
+        </div>
+
+        <label data-field="company">Company name<input type="text" name="company_name" placeholder="Acme Inc" /></label>
+        <label data-field="code" class="hidden">Join code<input type="text" name="join_code" placeholder="ACME-7F3X" style="text-transform:uppercase" /></label>
+
+        <label>Full name<input type="text" name="name" required placeholder="Jane Doe" /></label>
+        <label>Email<input type="email" name="email" required placeholder="you@company.com" /></label>
+        <label>Password<input type="password" name="password" required minlength="6" placeholder="At least 6 characters" /></label>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        <p class="hint" data-hint="create">You'll become the <strong>Admin</strong> and get a join code to invite your team.</p>
+        <p class="hint hidden" data-hint="join">Ask your company Admin for the join code.</p>
+      </form>
+
+      <div id="auth-error" class="error-banner hidden"></div>
+    </div>
+  </div>
+
+  <!-- Invite accept screen -->
+  <div id="invite-screen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark">✓</span>
+        <h1>TaskFlow</h1>
+      </div>
+      <div id="invite-body"></div>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">✓</span>
+        <h1>TaskFlow</h1>
+      </div>
+      <div class="org-name" id="org-name"></div>
+      <nav>
+        <button class="nav-link active" data-view="dashboard">📊 Dashboard</button>
+        <button class="nav-link" data-view="projects">📁 Projects</button>
+        <button class="nav-link" data-view="mytasks">✅ My Tasks</button>
+        <button class="nav-link admin-only hidden" data-view="users">👥 Team</button>
+        <button class="nav-link admin-only hidden" data-view="settings">⚙️ Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" id="user-avatar"></div>
+          <div>
+            <div class="user-name" id="user-name"></div>
+            <div class="user-role" id="user-role"></div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-block">Log out</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <!-- Modal host -->
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
