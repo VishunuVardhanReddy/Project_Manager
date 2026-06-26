@@ -46,3 +46,7 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`TaskFlow running at http://localhost:${PORT}`);
 });
+
+app.get("/health", (req, res) => {
+  res.send("Server is running");
+});
