@@ -7,17 +7,25 @@
 // To send real email, install a provider (e.g. `nodemailer`) and implement the
 // transport inside `deliver()` below — the rest of the app is unchanged.
 
+const nodemailer = require("nodemailer");
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS
+  }
+});
+
 async function deliver({ to, subject, text }) {
-  // --- Real SMTP integration point ---------------------------------------
-  // const nodemailer = require('nodemailer');
-  // const transport = nodemailer.createTransport({ ...process.env... });
-  // await transport.sendMail({ from: process.env.MAIL_FROM, to, subject, text });
-  // -----------------------------------------------------------------------
-  console.log('\n----- [email] -------------------------------------------');
-  console.log(`To:      ${to}`);
-  console.log(`Subject: ${subject}`);
-  console.log(text);
-  console.log('---------------------------------------------------------\n');
+  const info = await transporter.sendMail({
+    from: process.env.MAIL_FROM,
+    to,
+    subject,
+    text
+  });
+
+  console.log("Email sent:", info.messageId);
 }
 
 async function sendInviteEmail({ to, companyName, role, acceptUrl, invitedBy }) {
